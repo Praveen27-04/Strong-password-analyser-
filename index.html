@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080f20">
+    <title>SecureCheck | Password Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<main class="app">
+
+    <header class="header">
+        <div class="brand-icon">🔐</div>
+        <span>SECURE<span class="blue">CHECK</span></span>
+        <span class="version">V2.0</span>
+    </header>
+
+    <section class="card">
+
+        <div class="heading">
+            <div class="shield">🛡️</div>
+            <h1>Password Analyzer</h1>
+            <p>Create a stronger password with real-time feedback.</p>
+        </div>
+
+        <form id="passwordForm">
+
+            <label for="password">YOUR PASSWORD</label>
+
+            <div class="input-wrap">
+                <input type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="new-password"
+                    spellcheck="false">
+
+                <button type="button" id="togglePassword"
+                    class="icon-btn">Show</button>
+
+                <button type="button" id="copyPassword"
+                    class="icon-btn">Copy</button>
+            </div>
+
+            <div class="meter-info">
+                <span id="strengthText">Waiting for password</span>
+                <span id="percentage">0%</span>
+            </div>
+
+            <div class="meter">
+                <div id="progress"></div>
+            </div>
+
+            <div class="score-description" id="scoreDescription">
+                Start typing to analyze your password.
+            </div>
+
+            <div class="section-title">
+                <h3>Password requirements</h3>
+                <span id="requirementCount">0/5</span>
+            </div>
+
+            <div class="requirements">
+                <div class="requirement" id="length">
+                    <span class="status">○</span>
+                    At least 8 characters
+                </div>
+
+                <div class="requirement" id="uppercase">
+                    <span class="status">○</span>
+                    Uppercase letter (A-Z)
+                </div>
+
+                <div class="requirement" id="lowercase">
+                    <span class="status">○</span>
+                    Lowercase letter (a-z)
+                </div>
+
+                <div class="requirement" id="number">
+                    <span class="status">○</span>
+                    Number (0-9)
+                </div>
+
+                <div class="requirement" id="special">
+                    <span class="status">○</span>
+                    Special character
+                </div>
+            </div>
+
+            <label for="confirmPassword">CONFIRM PASSWORD</label>
+
+            <div class="input-wrap">
+                <input type="password"
+                    id="confirmPassword"
+                    placeholder="Re-enter your password"
+                    autocomplete="new-password">
+
+                <button type="button" id="toggleConfirm"
+                    class="icon-btn">Show</button>
+            </div>
+
+            <p id="matchMessage" class="message"></p>
+
+            <button type="submit" class="primary-btn">
+                Analyze Password →
+            </button>
+
+            <button type="reset" class="reset-btn" id="resetBtn">
+                ↻ Reset All
+            </button>
+
+        </form>
+
+        <div class="privacy">
+            <span>🔒</span>
+            Your password stays in this browser.
+        </div>
+
+    </section>
+
+    <footer>
+        <p>SECURECHECK V2.0 · PASSWORD STRENGTH TOOL</p>
+        <p>Built with HTML · CSS · JavaScript</p>
+    </footer>
+
+</main>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
